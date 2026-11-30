@@ -4,6 +4,7 @@
   // connecto database
   require_once "./functions/database_functions.php";
   $conn = db_connect();
+  $book_isbn = mysqli_real_escape_string($conn, $book_isbn);
 
   $query = "SELECT * FROM books WHERE book_isbn = '$book_isbn'";
   $result = mysqli_query($conn, $query);
